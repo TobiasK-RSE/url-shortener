@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: shortener
+      POSTGRES_USER: shortener
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.optimized
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=shortener;Username=shortener;Password=${POSTGRES_PASSWORD}"
+    ports:
+      - "8080:8080"

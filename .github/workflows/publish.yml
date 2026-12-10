@@ -1,0 +1,29 @@
+name: Docker-Image veröffentlichen
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Projekt auschecken
+        uses: actions/checkout@v7
+      - name: Bei der GitHub Container Registry anmelden
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Optimiertes Image bauen und veröffentlichen
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./Dockerfile.optimized
+          push: true
+          tags: ghcr.io/TobiasK-RSE/url-shortener:latest
+    permissions:
+      contents: read
+      packages: write
