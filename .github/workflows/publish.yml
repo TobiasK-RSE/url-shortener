@@ -23,7 +23,7 @@ jobs:
           context: .
           file: ./Dockerfile.optimized
           push: true
-          tags: ghcr.io/TobiasK-RSE/url-shortener:latest
+          tags: ghcr.io/tobiask-rse/url-shortener:latest
     permissions:
       contents: read
       packages: write
