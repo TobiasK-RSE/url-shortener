@@ -36,6 +36,8 @@ jobs:
           file: ./Dockerfile.optimized
           push: true
           tags: ghcr.io/tobiask-rse/url-shortener:latest
+          annotations: |
+            index:org.opencontainers.image.description=URL Shortener Demo App
 
       - name: Scan container for vulnerabilities
         uses: aquasecurity/trivy-action@v0.36.0

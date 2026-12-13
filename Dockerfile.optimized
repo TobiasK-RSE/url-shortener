@@ -1,4 +1,8 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+
+LABEL org.opencontainers.image.description="URL Shortener Demo App"
+
+
 WORKDIR /src
 COPY ./UrlShortener.csproj ./global.json ./packages.lock.json ./
 RUN dotnet restore --locked-mode
@@ -9,5 +13,3 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /out .
 ENTRYPOINT ["dotnet", "./UrlShortener.dll"]
-
-LABEL org.opencontainers.image.description DESCRIPTION
